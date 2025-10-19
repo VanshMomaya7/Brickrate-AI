@@ -125,4 +125,14 @@ class ChatViewModel : ViewModel() {
     fun refreshModels() {
         loadAvailableModels()
     }
+
+    // Public method to add custom messages (for BuildWise integration)
+    fun addMessage(message: ChatMessage) {
+        _messages.value = _messages.value + message
+    }
+
+    fun addMessages(userMessage: String, assistantMessage: String) {
+        _messages.value = _messages.value + ChatMessage(userMessage, isUser = true)
+        _messages.value = _messages.value + ChatMessage(assistantMessage, isUser = false)
+    }
 }
