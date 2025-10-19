@@ -1,8 +1,10 @@
 package com.runanywhere.startup_hackathon20.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,8 +40,9 @@ fun InputScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
             text = "BuildWise AI Estimator",
@@ -186,7 +189,7 @@ fun InputScreen(
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
                     text = "Preferred Layout Type",
@@ -194,15 +197,18 @@ fun InputScreen(
                     fontWeight = FontWeight.SemiBold
                 )
 
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LayoutType.values().forEach { layout ->
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    LayoutType.entries.forEach { layout ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .selectable(
                                     selected = inputState.selectedLayout == layout,
                                     onClick = { onLayoutChange(layout) }
-                                ),
+                                )
+                                .padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(
@@ -214,7 +220,8 @@ fun InputScreen(
                                 Text(
                                     text = layout.name.lowercase()
                                         .replaceFirstChar { it.uppercase() },
-                                    style = MaterialTheme.typography.bodyLarge
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium
                                 )
                                 Text(
                                     text = when (layout) {
@@ -249,7 +256,7 @@ fun InputScreen(
             }
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // Generate Estimate Button
         Button(

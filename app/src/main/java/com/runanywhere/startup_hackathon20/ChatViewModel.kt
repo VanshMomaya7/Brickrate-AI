@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.runanywhere.sdk.public.RunAnywhere
 import com.runanywhere.sdk.public.extensions.listAvailableModels
 import com.runanywhere.sdk.models.ModelInfo
+import com.runanywhere.startup_hackathon20.chat.ChatPluginEstimation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -16,7 +17,9 @@ data class ChatMessage(
 )
 
 // ViewModel
-class ChatViewModel : ViewModel() {
+class ChatViewModel(
+    private val sharedAppViewModel: SharedAppViewModel? = null
+) : ViewModel() {
 
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val messages: StateFlow<List<ChatMessage>> = _messages
@@ -87,13 +90,29 @@ class ChatViewModel : ViewModel() {
     }
 
     fun sendMessage(text: String) {
-        if (_currentModelId.value == null) {
-            _statusMessage.value = "Please load a model first"
+        // Add user message first
+        addMessage(ChatMessage(text, isUser = true))
+
+        // 1) Plugin attempt - try estimation plugin first
+        val plugin = ChatPluginEstimation.handleQuery(text)
+        if (plugin != null) {
+            // Send assistant reply to chat UI
+            addMessage(ChatMessage(plugin.text, isUser = false))
+            // Call shared app view model to open estimator screen with structured quote
+            sharedAppViewModel?.openEstimateScreenWithQuote(plugin.quote)
             return
         }
 
-        // Add user message
-        _messages.value += ChatMessage(text, isUser = true)
+        // 2) Fallback to existing model inference
+        if (_currentModelId.value == null) {
+            addMessage(
+                ChatMessage(
+                    "Please load a model first, or try an estimation query like 'Estimate for 30x40 Mumbai'",
+                    isUser = false
+                )
+            )
+            return
+        }
 
         viewModelScope.launch {
             _isLoading.value = true
