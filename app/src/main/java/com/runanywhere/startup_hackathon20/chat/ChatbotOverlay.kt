@@ -141,7 +141,7 @@ fun ChatDialog(
         ) {
             // Header
             TopAppBar(
-                title = { Text("BuildWise AI Assistant") },
+                title = { Text("Brickrate AI Assistant") },
                 actions = {
                     TextButton(onClick = { showModelSelector = !showModelSelector }) {
                         Text("Models")
@@ -197,7 +197,7 @@ fun ChatDialog(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "👋 Welcome to BuildWise AI!",
+                        text = "👋 Welcome to Brickrate AI!",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )

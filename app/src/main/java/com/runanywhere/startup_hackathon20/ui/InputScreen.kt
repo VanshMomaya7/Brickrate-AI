@@ -45,7 +45,7 @@ fun InputScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
-            text = "BuildWise AI Estimator",
+            text = "Brickrate AI Estimator",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )

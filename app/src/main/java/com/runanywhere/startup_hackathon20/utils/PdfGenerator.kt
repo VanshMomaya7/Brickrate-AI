@@ -55,7 +55,7 @@ object PdfGenerator {
         val rightMargin = 545f
 
         // Title
-        canvas.drawText("BuildWise AI - Construction Estimate", leftMargin, yPosition, titlePaint)
+        canvas.drawText("Brickrate AI - Construction Estimate", leftMargin, yPosition, titlePaint)
         yPosition += 40f
 
         // Generated date

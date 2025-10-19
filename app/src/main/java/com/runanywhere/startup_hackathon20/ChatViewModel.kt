@@ -6,6 +6,7 @@ import com.runanywhere.sdk.public.RunAnywhere
 import com.runanywhere.sdk.public.extensions.listAvailableModels
 import com.runanywhere.sdk.models.ModelInfo
 import com.runanywhere.startup_hackathon20.chat.ChatPluginEstimation
+import com.runanywhere.startup_hackathon20.chat.ChatPluginMaterials
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -100,6 +101,13 @@ class ChatViewModel(
             addMessage(ChatMessage(plugin.text, isUser = false))
             // Call shared app view model to open estimator screen with structured quote
             sharedAppViewModel?.openEstimateScreenWithQuote(plugin.quote)
+            return
+        }
+
+        // 1b) Try materials plugin next
+        val materialsReply = ChatPluginMaterials.handleQuery(text)
+        if (materialsReply != null) {
+            addMessage(ChatMessage(materialsReply, isUser = false))
             return
         }
 

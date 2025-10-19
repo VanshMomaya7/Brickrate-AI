@@ -268,6 +268,13 @@ fun QuoteCard(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
+
+                        // Insert MaterialSwapUI after the cost breakdown
+                        Spacer(modifier = Modifier.height(12.dp))
+                        MaterialSwapUI(
+                            city = quote.city,
+                            originalCost = quote.total
+                        )
                     }
                 }
             }
